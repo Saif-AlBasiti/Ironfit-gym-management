@@ -1,0 +1,284 @@
+﻿@model GymManagementSystem.Models.DashboardViewModel
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="page-title">ADMIN <span>DASHBOARD</span></div>
+<div class="page-subtitle">Welcome back! Here's your gym overview.</div>
+
+<!-- STAT CARDS -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div>
+                <div class="stat-number">@Model.TotalMembers</div>
+                <div class="stat-label">Total Members</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(74,158,202,0.15);">
+                <i class="fas fa-user-tie" style="color:#4a9eca"></i>
+            </div>
+            <div>
+                <div class="stat-number">@Model.TotalTrainers</div>
+                <div class="stat-label">Total Trainers</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(40,167,69,0.15);">
+                <i class="fas fa-check-circle" style="color:#28a745"></i>
+            </div>
+            <div>
+                <div class="stat-number">@Model.ActiveSubscriptions</div>
+                <div class="stat-label">Active Subscriptions</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(255,193,7,0.15);">
+                <i class="fas fa-tags" style="color:#ffc107"></i>
+            </div>
+            <div>
+                <div class="stat-number">@Model.TotalPlans</div>
+                <div class="stat-label">Membership Plans</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- INCOME CARDS -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card" style="border-left:4px solid var(--gym-red);">
+            <div class="stat-icon">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div>
+                <div class="stat-number" style="color:var(--gym-red);">
+                    @Model.TotalIncome.ToString("N0") JD
+                </div>
+                <div class="stat-label">Total Income</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card" style="border-left:4px solid #28a745;">
+            <div class="stat-icon" style="background:rgba(40,167,69,0.15);">
+                <i class="fas fa-calendar-alt" style="color:#28a745"></i>
+            </div>
+            <div>
+                <div class="stat-number" style="color:#28a745;">
+                    @Model.MonthlyIncome.ToString("N0") JD
+                </div>
+                <div class="stat-label">This Month</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card" style="border-left:4px solid #4a9eca;">
+            <div class="stat-icon" style="background:rgba(74,158,202,0.15);">
+                <i class="fas fa-calendar-week" style="color:#4a9eca"></i>
+            </div>
+            <div>
+                <div class="stat-number" style="color:#4a9eca;">
+                    @Model.WeeklyIncome.ToString("N0") JD
+                </div>
+                <div class="stat-label">This Week</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CHARTS -->
+<div class="row g-3 mb-4">
+    <div class="col-md-8">
+        <div class="gym-card">
+            <div class="gym-card-header">Monthly Income (JD)</div>
+            <canvas id="incomeChart" height="100"></canvas>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="gym-card">
+            <div class="gym-card-header">Income by Plan</div>
+            <canvas id="planChart" height="200"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="gym-card">
+            <div class="gym-card-header">Subscription Status</div>
+            <canvas id="statusChart" height="180"></canvas>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="gym-card">
+            <div class="gym-card-header">Recent Members</div>
+            <table class="gym-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.RecentMembers != null)
+                    {
+                        foreach (var m in Model.RecentMembers)
+                        {
+                            <tr>
+                                <td>
+                                    <i class="fas fa-user me-2"
+                                       style="color:var(--gym-red)"></i>
+                                    @m.FullName
+                                </td>
+                                <td>@m.Email</td>
+                                <td>@m.Phone</td>
+                                <td>@m.JoinDate.ToString("MMM dd, yyyy")</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="gym-card">
+    <div class="gym-card-header">Recent Subscriptions</div>
+    <table class="gym-table">
+        <thead>
+            <tr>
+                <th>Member</th>
+                <th>Plan</th>
+                <th>Amount</th>
+                <th>Payment</th>
+                <th>Start</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.RecentSubscriptions != null)
+            {
+                foreach (var s in Model.RecentSubscriptions)
+                {
+                    <tr>
+                        <td>@(s.Member != null ? s.Member.FullName : "—")</td>
+                        <td>@(s.MembershipPlan != null ? s.MembershipPlan.PlanName : "—")</td>
+                        <td style="color:var(--gym-red);font-weight:600;">
+                            @s.AmountPaid.ToString("N0") JD
+                        </td>
+                        <td>@s.PaymentMethod</td>
+                        <td>@s.StartDate.ToString("MMM dd, yyyy")</td>
+                        <td>
+                            @if (s.IsActive)
+                            {
+                                <span class="badge-active">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge-inactive">Expired</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+    var incomeLabels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(
+        Model.IncomePerMonth != null
+            ? Model.IncomePerMonth.Select(x => x.MonthName).ToList()
+            : new System.Collections.Generic.List<string>()));
+
+    var incomeData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(
+        Model.IncomePerMonth != null
+            ? Model.IncomePerMonth.Select(x => x.Amount).ToList()
+            : new System.Collections.Generic.List<decimal>()));
+
+    var planLabels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(
+        Model.IncomePerPlan != null
+            ? Model.IncomePerPlan.Select(x => x.PlanName).ToList()
+            : new System.Collections.Generic.List<string>()));
+
+    var planData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(
+        Model.IncomePerPlan != null
+            ? Model.IncomePerPlan.Select(x => x.TotalAmount).ToList()
+            : new System.Collections.Generic.List<decimal>()));
+
+    Chart.defaults.color = '#666';
+
+    new Chart(document.getElementById('incomeChart'), {
+        type: 'bar',
+        data: {
+            labels: incomeLabels.length ? incomeLabels : ['No Data'],
+            datasets: [{
+                label: 'Income (JD)',
+                data: incomeData.length ? incomeData : [0],
+                backgroundColor: 'rgba(230,57,70,0.7)',
+                borderColor: '#e63946',
+                borderWidth: 1,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { color: '#2a2a3e' } },
+                y: { grid: { color: '#2a2a3e' }, beginAtZero: true }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('planChart'), {
+        type: 'doughnut',
+        data: {
+            labels: planLabels.length ? planLabels : ['No Data'],
+            datasets: [{
+                data: planData.length ? planData : [1],
+                backgroundColor: ['#e63946','#4a9eca','#28a745','#ffc107'],
+                borderWidth: 0, hoverOffset: 6
+            }]
+        },
+        options: {
+            responsive: true, cutout: '70%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { padding: 15, usePointStyle: true }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Active', 'Expired'],
+            datasets: [{
+                data: [@Model.ActiveSubscriptions, @Model.ExpiredSubscriptions],
+                backgroundColor: ['rgba(40,167,69,0.8)','rgba(230,57,70,0.8)'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true, cutout: '60%',
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+    </script>
+}

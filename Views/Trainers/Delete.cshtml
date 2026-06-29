@@ -1,0 +1,32 @@
+﻿@model GymManagementSystem.Models.Trainer
+@{ ViewBag.Title = "Delete Trainer"; }
+
+<div class="page-title">DELETE <span>TRAINER</span></div>
+<div class="gym-card" style="max-width:500px;">
+    <div class="gym-card-header">Confirm Delete</div>
+    <p style="color:#aaa;margin-bottom:15px;">
+        Are you sure you want to delete this trainer?
+    </p>
+    <div style="background:var(--gym-gray);border-radius:8px;
+                padding:20px;margin-bottom:20px;">
+        <p class="mb-2">
+            <span style="color:#666;font-size:0.8rem;">NAME</span><br />
+            <span style="color:white;">@Model.FullName</span>
+        </p>
+        <p class="mb-0">
+            <span style="color:#666;font-size:0.8rem;">SPECIALTY</span><br />
+            <span style="color:white;">@Model.Specialty</span>
+        </p>
+    </div>
+    @using (Html.BeginForm("Delete", "Trainers",
+        new { id = Model.Id }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn-gym me-3"
+                style="background:#c1121f;">
+            <i class="fas fa-trash me-2"></i>Yes, Delete
+        </button>
+        <a href="@Url.Action("Index","Trainers")"
+           style="color:#aaa;">Cancel</a>
+    }
+</div>

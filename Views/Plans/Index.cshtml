@@ -1,0 +1,80 @@
+﻿@model IEnumerable<GymManagementSystem.Models.MembershipPlan>
+@{
+    ViewBag.Title = "Choose Your Plan";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="max-width:1000px;margin:0 auto;padding:40px 20px;">
+    <div class="page-title" style="text-align:center;">
+        CHOOSE YOUR <span>PLAN</span>
+    </div>
+    <div class="page-subtitle" style="text-align:center;">
+        Select the membership that fits your goals
+    </div>
+
+    <div class="row g-4 mt-2">
+        @foreach (var plan in Model)
+        {
+            var isPopular = plan.PlanName == "Standard";
+            <div class="col-md-4">
+                <div style="background:var(--gym-dark);
+                            border:@(isPopular ? "2px solid var(--gym-red)"
+                                               : "1px solid var(--gym-gray)");
+                            border-radius:12px;padding:35px 25px;
+                            text-align:center;transition:transform 0.2s;
+                            position:relative;"
+                     onmouseover="this.style.transform='translateY(-8px)'"
+                     onmouseout="this.style.transform='translateY(0)'">
+
+                    @if (isPopular)
+                    {
+                        <div style="position:absolute;top:-14px;
+                                    left:50%;transform:translateX(-50%);
+                                    background:var(--gym-red);color:white;
+                                    padding:4px 20px;border-radius:20px;
+                                    font-size:0.8rem;font-weight:600;
+                                    letter-spacing:1px;">
+                            MOST POPULAR
+                        </div>
+                    }
+
+                    <div style="font-family:'Bebas Neue',sans-serif;
+                                font-size:2rem;color:var(--gym-red);
+                                letter-spacing:2px;">
+                        @plan.PlanName
+                    </div>
+
+                    <div style="font-family:'Bebas Neue',sans-serif;
+                                font-size:4rem;color:white;
+                                line-height:1;margin:15px 0 5px;">
+                        @plan.Price
+                        <span style="font-size:1.5rem;color:#666;">JD</span>
+                    </div>
+
+                    <div style="color:#666;margin-bottom:20px;">
+                        per @plan.DurationMonths month(s)
+                    </div>
+
+                    <div style="border-top:1px solid var(--gym-gray);
+                                padding-top:20px;margin-bottom:25px;
+                                color:#aaa;font-size:0.95rem;min-height:60px;">
+                        @plan.Description
+                    </div>
+
+                    <a href="@Url.Action("Subscribe","Plans",new{id=plan.Id})"
+                       class="btn-gym d-block text-center"
+                       style="padding:12px;font-size:1rem;border-radius:6px;">
+                        <i class="fas fa-bolt me-2"></i>Subscribe Now
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div style="text-align:center;margin-top:30px;">
+        <a href="@Url.Action("MySubscriptions","Plans")"
+           style="color:#666;font-size:0.9rem;">
+            <i class="fas fa-history me-1"></i>View my subscriptions
+        </a>
+    </div>
+</div>

@@ -1,0 +1,91 @@
+﻿@model GymManagementSystem.Models.Trainer
+@{ ViewBag.Title = "Trainer Details"; }
+
+<div class="page-title">TRAINER <span>DETAILS</span></div>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="gym-card text-center">
+            <div style="width:80px;height:80px;border-radius:50%;
+                        background:var(--gym-gray);
+                        display:flex;align-items:center;justify-content:center;
+                        margin:0 auto 15px;border:3px solid var(--gym-red);">
+                <i class="fas fa-user-tie"
+                   style="font-size:2rem;color:var(--gym-red)"></i>
+            </div>
+            <h4 style="color:white;font-family:'Bebas Neue',sans-serif;">
+                @Model.FullName
+            </h4>
+            <p style="color:var(--gym-red);font-weight:600;">
+                @Model.Specialty
+            </p>
+            <span class="badge-active">
+                @(Model.Members != null ? Model.Members.Count : 0) Members
+            </span>
+            <div style="margin-top:15px;display:flex;gap:10px;
+                        justify-content:center;">
+                <a href="@Url.Action("Edit","Trainers",new{id=Model.Id})"
+                   class="btn-edit-gym">
+                    <i class="fas fa-edit me-1"></i>Edit
+                </a>
+                <a href="@Url.Action("Delete","Trainers",new{id=Model.Id})"
+                   class="btn-danger-gym">
+                    <i class="fas fa-trash me-1"></i>Delete
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="gym-card">
+            <div class="gym-card-header">Trainer Info</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div style="color:#666;font-size:0.75rem;">EMAIL</div>
+                    <div style="color:white;">@Model.Email</div>
+                </div>
+                <div class="col-md-6">
+                    <div style="color:#666;font-size:0.75rem;">PHONE</div>
+                    <div style="color:white;">@Model.Phone</div>
+                </div>
+                <div class="col-md-6">
+                    <div style="color:#666;font-size:0.75rem;">EXPERIENCE</div>
+                    <div style="color:white;">@Model.Experience Years</div>
+                </div>
+            </div>
+        </div>
+        <div class="gym-card">
+            <div class="gym-card-header">Assigned Members</div>
+            @if (Model.Members != null && Model.Members.Any())
+            {
+                <table class="gym-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in Model.Members)
+                        {
+                            <tr>
+                                <td>@m.FullName</td>
+                                <td>@m.Email</td>
+                                <td>@m.Phone</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p style="color:#555;text-align:center;padding:20px;">
+                    No members assigned yet.
+                </p>
+            }
+        </div>
+    </div>
+</div>
+<a href="@Url.Action("Index","Trainers")"
+   class="btn-gym mt-2 d-inline-block">
+    <i class="fas fa-arrow-left me-2"></i>Back
+</a>

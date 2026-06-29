@@ -1,0 +1,79 @@
+﻿@model IEnumerable<GymManagementSystem.Models.Subscription>
+@{
+    ViewBag.Title = "My Subscriptions";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="max-width:900px;margin:40px auto;padding:0 20px;">
+    <div class="page-title">MY <span>SUBSCRIPTIONS</span></div>
+    <div class="page-subtitle">Your membership history</div>
+
+    @if (!Model.Any())
+    {
+        <div style="text-align:center;padding:60px 20px;
+                    background:var(--gym-dark);
+                    border:1px solid var(--gym-gray);border-radius:10px;">
+            <i class="fas fa-id-card"
+               style="font-size:3rem;color:#444;
+                      margin-bottom:15px;display:block;"></i>
+            <p style="color:#555;">No subscriptions yet.</p>
+            <a href="@Url.Action("Index","Plans")"
+               class="btn-gym mt-2" style="padding:10px 25px;">
+                Browse Plans
+            </a>
+        </div>
+    }
+    else
+    {
+        foreach (var sub in Model)
+        {
+            <div style="background:var(--gym-dark);
+                    border:1px solid var(--gym-gray);
+                    border-left:4px solid @(sub.IsActive
+                        ? "#28a745" : "var(--gym-red)");
+                    border-radius:10px;padding:20px;margin-bottom:15px;">
+                <div style="display:flex;justify-content:space-between;
+                        align-items:center;flex-wrap:wrap;gap:15px;">
+                    <div>
+                        <div style="font-family:'Bebas Neue',sans-serif;
+                                font-size:1.5rem;color:white;letter-spacing:1px;">
+                            @(sub.MembershipPlan != null
+                            ? sub.MembershipPlan.PlanName : "—")
+                        </div>
+                        <div style="color:#666;font-size:0.85rem;margin-top:5px;">
+                            <i class="fas fa-calendar me-1"></i>
+                            @sub.StartDate.ToString("MMM dd, yyyy") →
+                            @sub.EndDate.ToString("MMM dd, yyyy")
+                        </div>
+                        <div style="color:#666;font-size:0.85rem;margin-top:3px;">
+                            <i class="fas fa-credit-card me-1"></i>
+                            @sub.PaymentMethod &nbsp;|&nbsp;
+                            <span style="color:#555;">@sub.TransactionId</span>
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-family:'Bebas Neue',sans-serif;
+                                font-size:2rem;color:var(--gym-red);">
+                            @sub.AmountPaid JD
+                        </div>
+                        @if (sub.IsActive)
+                        {
+                            <span class="badge-active">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge-inactive">Expired</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div style="text-align:center;margin-top:20px;">
+            <a href="@Url.Action("Index","Plans")"
+               class="btn-gym" style="padding:10px 30px;">
+                <i class="fas fa-plus me-2"></i>Subscribe to Another Plan
+            </a>
+        </div>
+    }
+</div>

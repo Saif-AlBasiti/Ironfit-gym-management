@@ -1,0 +1,61 @@
+﻿@model GymManagementSystem.Models.Member
+@{ ViewBag.Title = "Edit Member"; }
+
+<div class="page-title">EDIT <span>MEMBER</span></div>
+<div class="page-subtitle">Update member information</div>
+
+<div class="gym-card" style="max-width:700px;">
+    <div class="gym-card-header">Edit Information</div>
+    @using (Html.BeginForm("Edit", "Members", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+        @Html.HiddenFor(m => m.JoinDate)
+        @Html.HiddenFor(m => m.UserId)
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                @Html.TextBoxFor(m => m.FullName,
+                    new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.FullName, "",
+                    new { @class = "text-danger small" })
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                @Html.TextBoxFor(m => m.Email,
+                    new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Email, "",
+                    new { @class = "text-danger small" })
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                @Html.TextBoxFor(m => m.Phone,
+                    new { @class = "form-control" })
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Gender</label>
+                @Html.DropDownListFor(m => m.Gender,
+                    new SelectList(new[] { "Male", "Female" }, Model.Gender),
+                    new { @class = "form-select" })
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Date of Birth</label>
+                @Html.TextBoxFor(m => m.DateOfBirth, "{0:yyyy-MM-dd}",
+                    new { @class = "form-control", type = "date" })
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Trainer</label>
+                @Html.DropDownListFor(m => m.TrainerId,
+                    (SelectList)ViewBag.Trainers,
+                    "-- No Trainer --", new { @class = "form-select" })
+            </div>
+            <div class="col-12 mt-3">
+                <button type="submit" class="btn-gym me-3">
+                    <i class="fas fa-save me-2"></i>Update
+                </button>
+                <a href="@Url.Action("Index","Members")"
+                   style="color:#aaa;">Cancel</a>
+            </div>
+        </div>
+    }
+</div>

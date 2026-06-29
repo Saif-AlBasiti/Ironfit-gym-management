@@ -1,0 +1,64 @@
+﻿@{
+    ViewBag.Title = "Payment Successful";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="min-height:80vh;display:flex;align-items:center;
+            justify-content:center;">
+    <div style="text-align:center;max-width:500px;padding:40px 20px;">
+
+        <div style="width:100px;height:100px;border-radius:50%;
+                    background:rgba(40,167,69,0.15);
+                    display:flex;align-items:center;justify-content:center;
+                    margin:0 auto 25px;border:3px solid #28a745;">
+            <i class="fas fa-check" style="font-size:3rem;color:#28a745"></i>
+        </div>
+
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;
+                    color:white;letter-spacing:3px;margin-bottom:10px;">
+            PAYMENT <span style="color:#28a745;">SUCCESS!</span>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div style="background:rgba(40,167,69,0.1);
+                        border:1px solid rgba(40,167,69,0.3);
+                        border-radius:10px;padding:20px;
+                        margin:20px 0;text-align:left;">
+                <p style="color:#aaa;margin-bottom:8px;">
+                    <span style="color:#666;font-size:0.8rem;">PLAN</span><br />
+                    <strong style="color:white;">@TempData["PlanName"]</strong>
+                </p>
+                <p style="color:#aaa;margin-bottom:8px;">
+                    <span style="color:#666;font-size:0.8rem;">
+                        AMOUNT PAID
+                    </span><br />
+                    <strong style="color:#28a745;font-size:1.3rem;">
+                        @TempData["Amount"] JD
+                    </strong>
+                </p>
+                <p style="color:#aaa;margin-bottom:0;">
+                    <span style="color:#666;font-size:0.8rem;">
+                        TRANSACTION ID
+                    </span><br />
+                    <strong style="color:white;font-size:0.9rem;">
+                        @TempData["TransactionId"]
+                    </strong>
+                </p>
+            </div>
+        }
+
+        <div style="display:flex;gap:15px;justify-content:center;
+                    margin-top:25px;">
+            <a href="@Url.Action("MySubscriptions","Plans")"
+               class="btn-gym" style="padding:10px 25px;">
+                <i class="fas fa-id-card me-2"></i>My Subscriptions
+            </a>
+            <a href="@Url.Action("Index","Plans")"
+               style="padding:10px 25px;border:1px solid #444;color:#aaa;
+                      border-radius:4px;text-decoration:none;">
+                <i class="fas fa-tags me-2"></i>Browse Plans
+            </a>
+        </div>
+    </div>
+</div>

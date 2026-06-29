@@ -1,0 +1,96 @@
+﻿@model IEnumerable<GymManagementSystem.Models.Subscription>
+@{ ViewBag.Title = "Subscriptions"; }
+
+<div class="page-title">ALL <span>SUBSCRIPTIONS</span></div>
+<div class="page-subtitle">All member subscriptions</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-id-card"></i></div>
+            <div>
+                <div class="stat-number">@Model.Count()</div>
+                <div class="stat-label">Total</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(40,167,69,0.15);">
+                <i class="fas fa-check-circle" style="color:#28a745"></i>
+            </div>
+            <div>
+                <div class="stat-number">@Model.Count(s => s.IsActive)</div>
+                <div class="stat-label">Active</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div>
+                <div class="stat-number" style="color:var(--gym-red);">
+                    @Model.Sum(s => s.AmountPaid).ToString("N0") JD
+                </div>
+                <div class="stat-label">Total Income</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="gym-card">
+    <div class="gym-card-header">Subscriptions List</div>
+    <table class="gym-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Member</th>
+                <th>Plan</th>
+                <th>Amount</th>
+                <th>Payment</th>
+                <th>Transaction</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Id</td>
+                    <td>
+                        <i class="fas fa-user me-2"
+                           style="color:var(--gym-red)"></i>
+                        @(s.Member != null ? s.Member.FullName : "—")
+                    </td>
+                    <td>
+                        @(s.MembershipPlan != null
+                    ? s.MembershipPlan.PlanName : "—")
+                    </td>
+                    <td style="color:var(--gym-red);font-weight:600;">
+                        @s.AmountPaid.ToString("N0") JD
+                    </td>
+                    <td>@s.PaymentMethod</td>
+                    <td style="font-size:0.8rem;color:#666;">
+                        @s.TransactionId
+                    </td>
+                    <td>@s.StartDate.ToString("MMM dd, yyyy")</td>
+                    <td>@s.EndDate.ToString("MMM dd, yyyy")</td>
+                    <td>
+                        @if (s.IsActive)
+                        {
+                            <span class="badge-active">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge-inactive">Expired</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

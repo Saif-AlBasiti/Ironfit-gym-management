@@ -1,0 +1,69 @@
+﻿@model IEnumerable<GymManagementSystem.Models.Trainer>
+@{ ViewBag.Title = "Trainers"; }
+
+<div class="page-title">ALL <span>TRAINERS</span></div>
+<div class="page-subtitle">Manage gym trainers</div>
+
+@if (TempData["Success"] != null)
+{
+    <div style="background:rgba(40,167,69,0.15);border:1px solid #28a745;
+         color:#28a745;padding:12px 20px;border-radius:8px;margin-bottom:20px;">
+        <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+    </div>
+}
+
+<div class="gym-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="gym-card-header mb-0">Trainers List</div>
+        <a href="@Url.Action("Create","Trainers")" class="btn-gym">
+            <i class="fas fa-plus me-2"></i>Add Trainer
+        </a>
+    </div>
+    <table class="gym-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Specialty</th>
+                <th>Experience</th>
+                <th>Members</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.Id</td>
+                    <td>
+                        <i class="fas fa-user-tie me-2"
+                           style="color:var(--gym-red)"></i>@t.FullName
+                    </td>
+                    <td>@t.Email</td>
+                    <td>@t.Specialty</td>
+                    <td>@t.Experience yrs</td>
+                    <td>
+                        <span class="badge-active">
+                            @(t.Members != null ? t.Members.Count : 0)
+                        </span>
+                    </td>
+                    <td>
+                        <a href="@Url.Action("Details","Trainers",new{id=t.Id})"
+                           class="btn-edit-gym me-1">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="@Url.Action("Edit","Trainers",new{id=t.Id})"
+                           class="btn-edit-gym me-1">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="@Url.Action("Delete","Trainers",new{id=t.Id})"
+                           class="btn-danger-gym">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

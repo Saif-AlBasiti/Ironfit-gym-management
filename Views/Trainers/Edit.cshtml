@@ -1,0 +1,54 @@
+﻿@model GymManagementSystem.Models.Trainer
+@{ ViewBag.Title = "Edit Trainer"; }
+
+<div class="page-title">EDIT <span>TRAINER</span></div>
+<div class="gym-card" style="max-width:700px;">
+    <div class="gym-card-header">Edit Information</div>
+    @using (Html.BeginForm("Edit", "Trainers", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                @Html.TextBoxFor(m => m.FullName,
+                    new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.FullName, "",
+                    new { @class = "text-danger small" })
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                @Html.TextBoxFor(m => m.Email,
+                    new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Email, "",
+                    new { @class = "text-danger small" })
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                @Html.TextBoxFor(m => m.Phone,
+                    new { @class = "form-control" })
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Specialty</label>
+                @Html.DropDownListFor(m => m.Specialty,
+                    new SelectList(new[]{
+                        "Bodybuilding","Cardio","CrossFit",
+                        "Yoga","Nutrition","Powerlifting","Boxing"
+                    }, Model.Specialty),
+                    new { @class = "form-select" })
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Years of Experience</label>
+                @Html.TextBoxFor(m => m.Experience,
+                    new { @class = "form-control", type = "number" })
+            </div>
+            <div class="col-12 mt-3">
+                <button type="submit" class="btn-gym me-3">
+                    <i class="fas fa-save me-2"></i>Update
+                </button>
+                <a href="@Url.Action("Index","Trainers")"
+                   style="color:#aaa;">Cancel</a>
+            </div>
+        </div>
+    }
+</div>
